@@ -14,6 +14,8 @@ This folder is the complete public website. It is plain HTML, CSS and JavaScript
 | `img/`, `*.png` | Photographs, logo, leaf ornament and icons |
 | `supabase/001_schema.sql` | Database tables, security rules and functions (already applied) |
 | `supabase/002_seed.sql` | The five party packages and sample events and offers (already applied) |
+| `ops.html`, `ops.js` | The private operations page for the team (section 7) |
+| `database-ops.sql` | Tables and security rules for the operations page |
 
 ## 1. Put the site online (about 5 minutes)
 
@@ -80,3 +82,30 @@ Members can already enrol, earn points at billing and use vouchers through staff
 - **Party package prices** live in the `packages` table. Change a rate in Supabase → Table Editor → packages, and the site and quotes update.
 - **Sample events and offers** are marked sample in the console. Remove them once your own are published.
 - The Lane Club benefits, birthday rewards and voucher terms on the site are proposals. Review them before launch.
+
+## 7. Operations page (www.romeolanenagpur.com/ops)
+
+A private back office for the team. It is not linked from the website and is hidden from Google. Everyone signs in with their own email and password.
+
+**Set up once:** run `database-ops.sql` in Supabase → SQL Editor (safe to run again). It adds the issues, daily close, bill and payout tables, the roles and the security rules.
+
+**Add a person:** create their login in Supabase → Authentication → Users → Add user (tick Auto confirm). Then the owner opens Team on the ops page and adds the same email with their name and role.
+
+| Role | Can do |
+|---|---|
+| Owner | Everything, including the team |
+| Head manager / Manager | Raise and manage issues; enter and submit the night's cash count (blind: they don't see the POS cash figure) |
+| Accountant | Imports, daily close approval, Zomato and Swiggy reconciliation, issues |
+| Staff | Raise issues and comment |
+
+**Every day**
+1. Night: the closing manager enters the opening float, cash counted and cash paid out, and presses Submit.
+2. Morning: the accountant exports Posist's **bill-wise sales report** (Excel or CSV) for the day and drops it on Imports. Payment columns (Cash, Card, UPI, Zomato Pay…) or a single payment-mode column both work.
+3. The accountant enters the card, UPI and app-payment settlements from the bank, checks the differences, and presses Approve day. Approved days are locked for everyone but the accountant and owner.
+
+**Each Zomato / Swiggy payout**
+1. Download the order-level payout (settlement/annexure) report from the Zomato or Swiggy partner dashboard and drop it on Imports.
+2. Zomato & Swiggy shows every order: matched, amount mismatch, awaiting payout (under 10 days), missing payout (over 10 days), or paid but not billed in the POS. Payouts are also grouped by UTR to tick off against the bank statement.
+
+The first time each report type is imported, check the column choices on screen; they are remembered on that device. Importing the same file again updates rows rather than adding them twice.
+

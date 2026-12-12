@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operations · Romeo Lane Nagpur</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F2C5F">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Montserrat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+<style>
+:root{
+  --navy:#0F2C5F;--navy-2:#15356F;--navy-3:#1C3F7D;--blue:#2F5AA8;--sky:#C9D6F0;
+  --bg:#F3F6FB;--card:#FFFFFF;--line:#D6DEEC;--line-2:#E6ECF6;--ink:#14234A;--muted:#56668A;--faint:#8592AE;
+  --ok:#1E7A4C;--ok-bg:#E3F4EA;--warn:#8A5A00;--warn-bg:#FDF1D6;--bad:#B3342F;--bad-bg:#FBE5E3;--info-bg:#E8EEF9;
+  --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --caps:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .row{display:flex;align-items:center;gap:14px;padding:12px 18px;max-width:1280px;margin:0 auto}
+.top img{height:30px;filter:brightness(0) invert(1)}
+.top .ttl{font-family:var(--caps);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--sky);border-left:1px solid #2C4C86;padding-left:14px}
+.top .who{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:#DCE4F3}
+.top .who b{color:#fff;font-weight:600}
+.role{font-family:var(--caps);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1px solid #2C4C86;padding:3px 8px;color:var(--sky)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:1280px;margin:0 auto;padding:0 12px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:#B4C2DE;font-family:var(--caps);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:13px 14px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:#fff;border-bottom-color:#fff}
+.tabs button .badge{display:inline-block;min-width:18px;padding:1px 5px;margin-left:6px;background:var(--bad);color:#fff;border-radius:9px;font-size:10px;letter-spacing:0;text-align:center}
+
+main{max-width:1280px;margin:0 auto;padding:22px 18px 80px}
+h1{font-family:var(--serif);font-size:32px;line-height:1.1;margin:0;color:var(--navy);font-weight:700}
+h2{font-family:var(--serif);font-size:23px;margin:0 0 10px;color:var(--navy);font-weight:700}
+h3{font-family:var(--caps);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:720px}
+.head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.head .grow{flex:1;min-width:240px}
+
+.card{background:var(--card);border:1px solid var(--line);padding:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:11px 12px}.stat .v{font-size:20px}.stat .k{font-size:9.5px;letter-spacing:.12em}}
+
+.stat{background:var(--card);border:1px solid var(--line);padding:14px 16px}
+.stat .k{font-family:var(--caps);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-size:24px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--navy)}
+.stat .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.stat.bad .v{color:var(--bad)}.stat.ok .v{color:var(--ok)}.stat.warn .v{color:var(--warn)}
+
+/* buttons and fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-family:var(--caps);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--navy-3)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:var(--info-bg)}
+.btn.ok{background:var(--ok);border-color:var(--ok)}
+.btn.sm{min-height:32px;padding:0 11px;font-size:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f>span{font-family:var(--caps);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.f input,.f select,.f textarea{width:100%;min-height:40px;padding:8px 11px;border:1px solid var(--line);background:#fff;border-radius:0;outline:none}
+.f textarea{min-height:88px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,90,168,.14)}
+.f input.money{text-align:right;font-variant-numeric:tabular-nums}
+.row-f{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row-f .f{flex:1 1 150px}
+.seg{display:inline-flex;border:1px solid var(--line);background:#fff}
+.seg button{border:0;background:none;padding:8px 12px;font-family:var(--caps);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.msg{font-size:13.5px;margin-top:8px;min-height:1em}
+.msg.err{color:var(--bad)}.msg.okm{color:var(--ok)}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;font-family:var(--caps);font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid transparent;white-space:nowrap}
+.c-open{background:var(--info-bg);color:var(--blue)}
+.c-in_progress{background:var(--warn-bg);color:var(--warn)}
+.c-resolved,.c-closed,.c-matched,.c-approved{background:var(--ok-bg);color:var(--ok)}
+.c-urgent,.c-amount_mismatch,.c-missing_payout,.c-not_in_pos{background:var(--bad-bg);color:var(--bad)}
+.c-high,.c-awaiting_payout,.c-submitted{background:var(--warn-bg);color:var(--warn)}
+.c-normal,.c-low,.c-draft,.c-cancelled,.c-none{background:#EEF1F6;color:var(--muted)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);background:#fff}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th{position:sticky;top:0;background:#F7F9FC;text-align:left;font-family:var(--caps);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t td.r,table.t th.r{text-align:right}
+table.t tr.click{cursor:pointer}
+table.t tr.click:hover td{background:#F7F9FC}
+table.t tfoot td{font-weight:700;background:#F7F9FC;border-top:1px solid var(--line)}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+.empty{padding:34px 18px;text-align:center;color:var(--muted)}
+
+/* issues */
+.issues{display:grid;gap:10px}
+.issue{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:14px;background:#fff;border:1px solid var(--line);padding:0;cursor:pointer;text-align:left;width:100%}
+.issue:hover{border-color:var(--blue)}
+.issue .bar{background:var(--line)}
+.issue.p-urgent .bar{background:var(--bad)}.issue.p-high .bar{background:#D99A1E}.issue.p-normal .bar{background:var(--blue)}.issue.p-low .bar{background:var(--sky)}
+.issue .body{padding:13px 0}
+.issue .t1{font-weight:700;font-size:15.5px;color:var(--ink)}
+.issue .meta{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:5px;font-size:12.5px;color:var(--muted)}
+.issue .side{padding:13px 14px 13px 0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.issue .cmt{font-size:12px;color:var(--muted)}
+.issue.done .t1{color:var(--muted)}
+
+/* side sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:rgba(11,33,71,.45)}
+.sheet .panel{width:min(620px,100%);height:100%;background:#fff;overflow-y:auto;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(11,33,71,.25)}
+.sheet .ph{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;display:flex;gap:12px;align-items:flex-start;z-index:2}
+.sheet .ph h2{margin:0;flex:1;font-size:24px}
+.sheet .x{border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+.sheet .pb{padding:18px 20px 40px;display:grid;gap:18px}
+.thread{display:grid;gap:10px}
+.cm{border-left:2px solid var(--line);padding:4px 0 4px 12px}
+.cm .w{font-size:12px;color:var(--muted)}
+.cm .w b{color:var(--ink)}
+.cm .tx{white-space:pre-wrap;margin-top:2px}
+.cm.sys{border-left-color:var(--sky)}
+.cm.sys .tx{color:var(--muted);font-size:13px;font-style:italic}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+
+/* daily close */
+.vt td.diff{font-weight:700}
+.flag{font-size:12px;font-weight:600}
+.daylist button{all:unset;cursor:pointer}
+
+/* import */
+.drop{border:2px dashed var(--line);background:#fff;padding:28px;text-align:center;cursor:pointer}
+.drop.over{border-color:var(--blue);background:var(--info-bg)}
+.drop b{color:var(--navy)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.map select[multiple]{min-height:84px}
+.hint{font-size:12.5px;color:var(--muted)}
+
+/* sign-in */
+.signin{max-width:400px;margin:8vh auto 0;background:#fff;border:1px solid var(--line);padding:30px}
+.signin img{height:44px;filter:brightness(0) saturate(100%) invert(11%) sepia(21%) saturate(3309%) hue-rotate(192deg) brightness(140%) contrast(104%)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;font-size:14px;z-index:80;box-shadow:0 8px 30px rgba(11,33,71,.3);max-width:calc(100% - 32px)}
+.loading{opacity:.55;pointer-events:none}
+
+@media (max-width:700px){
+  main{padding:16px 12px 70px}
+  h1{font-size:27px}
+  .top .row{padding:10px 14px}
+  .top .ttl{display:none}
+  .top .who .nm{display:none}
+  .f input,.f select,.f textarea{font-size:16px}
+  .issue{grid-template-columns:5px minmax(0,1fr)}
+  .issue .side{grid-column:2;flex-direction:row;align-items:center;flex-wrap:wrap;padding:0 14px 12px 0}
+  .sheet .panel{width:100%}
+  table.t{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top" hidden>
+  <div class="row">
+    <img src="word-gold.png" alt="Romeo Lane">
+    <span class="ttl">Operations</span>
+    <div class="who"><span class="nm">Signed in as <b id="meName"></b></span><span class="role" id="meRole"></span><button class="btn ghost sm" id="signOut" type="button">Sign out</button></div>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" data-tab="issues" aria-selected="true">Issues<span class="badge" id="openBadge" hidden></span></button>
+    <button type="button" role="tab" data-tab="close" data-roles="owner,accountant,head_manager,manager">Daily close</button>
+    <button type="button" role="tab" data-tab="agg" data-roles="owner,accountant">Zomato &amp; Swiggy</button>
+    <button type="button" role="tab" data-tab="imports" data-roles="owner,accountant">Imports</button>
+    <button type="button" role="tab" data-tab="team">Team</button>
+  </nav>
+</header>
+
+<!-- sign in -->
+<section class="signin" id="signin" hidden>
+  <img src="word-gold.png" alt="Romeo Lane">
+  <h1 style="margin-top:18px">Operations</h1>
+  <p class="lede">For the Romeo Lane team: issues, the daily close and Zomato and Swiggy reconciliation.</p>
+  <form id="signinForm" style="display:grid;gap:12px;margin-top:20px" autocomplete="on">
+    <label class="f"><span>Email</span><input type="email" id="siEmail" autocomplete="username" required></label>
+    <label class="f"><span>Password</span><input type="password" id="siPass" autocomplete="current-password" required></label>
+    <button class="btn" type="submit" id="siBtn">Sign in</button>
+    <div class="msg err" id="siErr" role="alert"></div>
+  </form>
+  <p class="hint" style="margin-top:14px">No login yet, or forgotten your password? Ask the owner. Logins are created in Supabase → Authentication → Users.</p>
+</section>
+
+<section class="signin" id="noAccess" hidden>
+  <h1>Not on the team yet</h1>
+  <p class="lede" id="noAccessTxt">This login works, but it hasn't been given a role. Ask the owner to add you under Team.</p>
+  <button class="btn ghost" type="button" id="signOut2" style="margin-top:16px">Sign out</button>
+</section>
+
+<main id="app" hidden>
+
+<!-- ============ ISSUES ============ -->
+<section data-view="issues">
+  <div class="head">
+    <div class="grow"><h1>Issues</h1><p class="lede">Raise anything that needs fixing or following up. Comment, assign and close it when it's done.</p></div>
+    <button class="btn" type="button" id="newIssueBtn">Raise an issue</button>
+  </div>
+  <div class="grid g4" id="issueStats" style="margin-bottom:16px"></div>
+  <div class="row-f" style="margin-bottom:14px">
+    <div class="seg" id="issueStatusSeg">
+      <button type="button" data-v="active" aria-pressed="true">Open</button>
+      <button type="button" data-v="resolved" aria-pressed="false">Resolved</button>
+      <button type="button" data-v="all" aria-pressed="false">All</button>
+    </div>
+    <label class="f" style="flex:0 1 170px"><span>Area</span><select id="issueArea"><option value="">All areas</option></select></label>
+    <label class="f" style="flex:0 1 150px"><span>Assigned</span><select id="issueMine"><option value="">Anyone</option><option value="me">Assigned to me</option><option value="raised">Raised by me</option><option value="none">Unassigned</option></select></label>
+    <label class="f" style="flex:1 1 200px"><span>Search</span><input type="search" id="issueSearch" placeholder="Title or details"></label>
+  </div>
+  <div class="issues" id="issueList"></div>
+</section>
+
+<!-- ============ DAILY CLOSE ============ -->
+<section data-view="close" hidden>
+  <div class="head">
+    <div class="grow"><h1>Daily close</h1><p class="lede">The POS figures for the day against what was actually counted and settled. The closing manager enters the cash count; the accountant checks the settlements and approves.</p></div>
+    <label class="f" style="flex:0 0 180px"><span>Business date</span><input type="date" id="closeDate"></label>
+  </div>
+  <div id="closeNoPos" class="card" hidden style="margin-bottom:16px;border-color:#E9C46A;background:var(--warn-bg)">No POS bills imported for this date yet. <span id="closeNoPosAct"></span></div>
+  <div class="grid g4" id="closeStats" style="margin-bottom:16px"></div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Counted and settled</h2>
+      <p class="hint" style="margin:-4px 0 14px">Amounts in ₹. Leave a field empty if it isn't known yet.</p>
+      <form id="closeForm" class="grid" style="gap:12px">
+        <div class="grid g2" style="gap:12px">
+          <label class="f"><span>Opening cash float</span><input class="money" inputmode="decimal" name="opening_float"></label>
+          <label class="f"><span>Cash counted at close</span><input class="money" inputmode="decimal" name="cash_counted"></label>
+          <label class="f"><span>Paid out of the drawer</span><input class="money" inputmode="decimal" name="cash_expenses"></label>
+          <label class="f"><span>Cash deposited to bank</span><input class="money" inputmode="decimal" name="cash_deposited"></label>
+        </div>
+        <div class="grid g2 fin" style="gap:12px">
+          <label class="f"><span>Card settlement credited</span><input class="money" inputmode="decimal" name="card_settled"></label>
+          <label class="f"><span>UPI credited</span><input class="money" inputmode="decimal" name="upi_settled"></label>
+          <label class="f"><span>Zomato / District pay</span><input class="money" inputmode="decimal" name="zomato_pay_settled"></label>
+          <label class="f"><span>EazyDiner pay</span><input class="money" inputmode="decimal" name="eazydiner_settled"></label>
+          <label class="f"><span>Swiggy Dineout pay</span><input class="money" inputmode="decimal" name="dineout_settled"></label>
+        </div>
+        <label class="f"><span>Credit bills (who owes what)</span><textarea name="credit_notes" rows="2" style="min-height:60px"></textarea></label>
+        <label class="f"><span>Notes</span><textarea name="notes" rows="2" style="min-height:60px" placeholder="Shortages, voids explained, anything the accountant should know"></textarea></label>
+        <div class="row-f" style="justify-content:space-between;align-items:center">
+          <div><span class="chip c-draft" id="closeStatus">Draft</span> <span class="hint" id="closeStamp"></span></div>
+          <div class="row-f" style="gap:8px">
+            <button class="btn ghost" type="button" id="closeSave">Save</button>
+            <button class="btn" type="button" id="closeSubmit">Submit</button>
+            <button class="btn ok" type="button" id="closeApprove" hidden>Approve day</button>
+            <button class="btn ghost" type="button" id="closeReopen" hidden>Reopen</button>
+          </div>
+        </div>
+        <div class="msg" id="closeMsg"></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Reconciliation</h2>
+      <div class="tbl-wrap"><table class="t vt"><thead><tr><th>Payment</th><th class="r">POS</th><th class="r">Actual</th><th class="r">Difference</th></tr></thead><tbody id="closeRecon"></tbody></table></div>
+      <dl class="kv" id="closeExtra" style="margin-top:14px"></dl>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="row-f" style="justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h2 style="margin:0">Last 35 days</h2>
+      <button class="btn ghost sm" type="button" id="closeExport">Export CSV</button>
+    </div>
+    <div class="tbl-wrap"><table class="t"><thead><tr><th>Date</th><th class="r">Bills</th><th class="r">POS total</th><th class="r">Cash diff</th><th class="r">Card diff</th><th class="r">UPI diff</th><th>Status</th></tr></thead><tbody id="closeDays"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ AGGREGATORS ============ -->
+<section data-view="agg" hidden>
+  <div class="head">
+    <div class="grow"><h1>Zomato &amp; Swiggy</h1><p class="lede">Every delivery order in the POS matched to the platform's payout report by order ID: what was billed, what the platform kept, and what reached the bank.</p></div>
+  </div>
+  <div class="row-f" style="margin-bottom:16px">
+    <label class="f" style="flex:0 1 160px"><span>From</span><input type="date" id="aggFrom"></label>
+    <label class="f" style="flex:0 1 160px"><span>To</span><input type="date" id="aggTo"></label>
+    <div class="seg" id="aggPlat"><button type="button" data-v="" aria-pressed="true">Both</button><button type="button" data-v="zomato" aria-pressed="false">Zomato</button><button type="button" data-v="swiggy" aria-pressed="false">Swiggy</button></div>
+    <label class="f" style="flex:0 1 210px"><span>Show</span><select id="aggResult">
+      <option value="">All orders</option><option value="problems">Needs attention</option>
+      <option value="matched">Matched</option><option value="amount_mismatch">Amount mismatch</option>
+      <option value="awaiting_payout">Awaiting payout</option><option value="missing_payout">Missing payout</option>
+      <option value="not_in_pos">Paid, not in POS</option><option value="cancelled">Cancelled</option></select></label>
+    <button class="btn ghost" type="button" id="aggExport">Export CSV</button>
+  </div>
+  <div id="aggSummary" class="grid g2" style="margin-bottom:16px"></div>
+  <div class="card" style="margin-bottom:16px">
+    <h2>Payouts received</h2>
+    <p class="hint" style="margin:-4px 0 12px">Group by bank transfer (UTR) to tick off against the bank statement.</p>
+    <div class="tbl-wrap"><table class="t"><thead><tr><th>Platform</th><th>Payout date</th><th>UTR / reference</th><th class="r">Orders</th><th class="r">Order value</th><th class="r">Commission</th><th class="r">Deductions</th><th class="r">Net to bank</th></tr></thead><tbody id="aggUtr"></tbody></table></div>
+  </div>
+  <div class="tbl-wrap"><table class="t"><thead><tr><th>Date</th><th>Platform</th><th>Order ID</th><th>Bill</th><th class="r">POS</th><th class="r">Platform value</th><th class="r">Commission</th><th class="r">Deductions</th><th class="r">Net payout</th><th>Payout</th><th>Result</th></tr></thead><tbody id="aggRows"></tbody></table></div>
+  <p class="hint" id="aggCount" style="margin-top:8px"></p>
+</section>
+
+<!-- ============ IMPORTS ============ -->
+<section data-view="imports" hidden>
+  <div class="head">
+    <div class="grow"><h1>Imports</h1><p class="lede">Bring in the Posist (or Petpooja) bill-wise sales report and the Zomato and Swiggy payout reports, as Excel or CSV. Importing the same file again updates the rows instead of doubling them.</p></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="row-f" style="margin-bottom:14px">
+      <label class="f" style="flex:0 1 260px"><span>This file is</span><select id="impKind">
+        <option value="auto">Detect automatically</option>
+        <option value="posist">Posist bill-wise sales</option>
+        <option value="petpooja">Petpooja bill-wise sales</option>
+        <option value="zomato">Zomato payout / settlement</option>
+        <option value="swiggy">Swiggy payout / settlement</option></select></label>
+    </div>
+    <label class="drop" id="drop"><input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>
+      <b>Choose a file</b> or drop it here<br><span class="hint">.xlsx, .xls or .csv · bill-wise sales or order-wise payout reports</span></label>
+    <div class="msg" id="impMsg"></div>
+  </div>
+  <div class="card" id="impMapCard" hidden style="margin-bottom:16px">
+    <div class="row-f" style="justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h2 style="margin:0" id="impTitle">Check the columns</h2>
+      <span class="hint" id="impSheet"></span>
+    </div>
+    <p class="hint" style="margin:0 0 14px">Each field below was matched to a column of your file. Fix any that are wrong; the choices are remembered for next time on this device.</p>
+    <div class="map" id="impMap"></div>
+    <h3 style="margin-top:20px">Preview</h3>
+    <div class="tbl-wrap"><table class="t" id="impPreview"></table></div>
+    <div class="grid g4" id="impTotals" style="margin-top:14px"></div>
+    <div class="row-f" style="margin-top:16px;justify-content:flex-end">
+      <button class="btn ghost" type="button" id="impCancel">Cancel</button>
+      <button class="btn" type="button" id="impGo">Import</button>
+    </div>
+    <div class="msg" id="impGoMsg"></div>
+  </div>
+  <div class="card">
+    <h2>Recent imports</h2>
+    <div class="tbl-wrap"><table class="t"><thead><tr><th>When</th><th>Type</th><th>File</th><th class="r">Rows</th><th>Period</th><th>By</th></tr></thead><tbody id="impHist"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section data-view="team" hidden>
+  <div class="head"><div class="grow"><h1>Team</h1><p class="lede">Who can use this page, and what each role can do.</p></div></div>
+  <div class="grid g2">
+    <div class="card">
+      <h2>Members</h2>
+      <div class="tbl-wrap"><table class="t"><thead><tr><th>Name</th><th>Role</th><th id="teamEmailTh">Email</th><th></th></tr></thead><tbody id="teamRows"></tbody></table></div>
+    </div>
+    <div>
+      <div class="card" id="teamAdd" hidden style="margin-bottom:16px">
+        <h2>Add or change a member</h2>
+        <ol class="hint" style="margin:0 0 14px;padding-left:18px">
+          <li>Create their login in Supabase → Authentication → Users → Add user (email and a password, tick Auto confirm).</li>
+          <li>Enter the same email here with their name and role.</li>
+        </ol>
+        <form id="teamForm" class="grid" style="gap:12px">
+          <label class="f"><span>Email</span><input type="email" id="tmEmail" required></label>
+          <label class="f"><span>Name</span><input id="tmName" required></label>
+          <label class="f"><span>Role</span><select id="tmRole">
+            <option value="head_manager">Head manager</option><option value="manager">Manager</option>
+            <option value="accountant">Accountant</option><option value="staff">Staff</option><option value="owner">Owner</option></select></label>
+          <button class="btn" type="submit">Save member</button>
+          <div class="msg" id="tmMsg"></div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Roles</h2>
+        <dl class="kv">
+          <dt><b>Owner</b></dt><dd>Everything, including the team.</dd>
+          <dt><b>Head manager</b></dt><dd>Issues; enters and submits the daily cash count.</dd>
+          <dt><b>Manager</b></dt><dd>Same as head manager.</dd>
+          <dt><b>Accountant</b></dt><dd>Imports, daily close approval, Zomato and Swiggy reconciliation, issues.</dd>
+          <dt><b>Staff</b></dt><dd>Raise issues and comment.</dd>
+        </dl>
+        <p class="hint" style="margin-bottom:0">Everyone on the team can also use the Staff tab on the main website for bookings and the Lane Club.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- issue sheet -->
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div class="ph"><h2 id="shTitle"></h2><button class="x" type="button" id="shClose" aria-label="Close">×</button></div>
+    <div class="pb" id="shBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="ops.js"></script>
+</body>
+</html>
